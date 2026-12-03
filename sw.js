@@ -1,10 +1,14 @@
 // Service worker de Java KnowPlay: deja la app y todo el contenido guardados en el teléfono.
 // La lista PRECACHE y VERSION las genera `node tools/build.mjs` (no editar a mano).
 
-const VERSION = 'kp-f68a063f41'; // @build:version
+const VERSION = 'kp-a35bff35d1'; // @build:version
 const PRECACHE = [
   // @build:precache:start
   './',
+  './content/curriculum.js',
+  './content/index.js',
+  './content/m01.js',
+  './content/m01/l01.js',
   './css/styles.css',
   './icons/apple-touch-icon.png',
   './icons/icon-192.png',
@@ -14,18 +18,32 @@ const PRECACHE = [
   './js/app.js',
   './js/backup.js',
   './js/catalog.js',
+  './js/ctx.js',
   './js/dates.js',
   './js/engine.js',
+  './js/feedback.js',
   './js/gamify.js',
   './js/grading.js',
   './js/highlight.js',
   './js/plan.js',
   './js/pwa.js',
+  './js/router.js',
   './js/srs.js',
   './js/state.js',
   './js/store.js',
   './js/ui.js',
   './js/util.js',
+  './js/views/achievements.js',
+  './js/views/day.js',
+  './js/views/exercise.js',
+  './js/views/home.js',
+  './js/views/learn.js',
+  './js/views/lesson.js',
+  './js/views/library.js',
+  './js/views/play.js',
+  './js/views/profile.js',
+  './js/views/review.js',
+  './js/views/session.js',
   './manifest.webmanifest',
   // @build:precache:end
 ];

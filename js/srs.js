@@ -51,10 +51,10 @@ export function summary(items, today) {
   return { learning, mastered, due, total: learning + mastered };
 }
 
-// Ids con más fallos que aciertos o en cajas bajas: los "débiles".
+// "Débiles": ejercicios que has fallado y que aún no dominas (caja baja o más fallos que aciertos).
 export function weakIds(items) {
   return Object.entries(items)
-    .filter(([, it]) => it.seen > 0 && (it.box <= 1 || it.wrong >= it.right))
+    .filter(([, it]) => it.seen > 0 && it.wrong > 0 && (it.box <= 2 || it.wrong >= it.right))
     .sort((a, b) => b[1].wrong - a[1].wrong || a[1].box - b[1].box)
     .map(([id]) => id);
 }
