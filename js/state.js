@@ -19,6 +19,7 @@ export function defaultState(today = dateKey()) {
       avatar: '☕',
       title: '',
       dailyGoal: 30, // XP mínimos para que el día cuente en la racha
+      routeIntensity: 'normal', // light | normal | intense: tamaño de la "ruta del día"
       lastBackup: null,
       backupNagDays: 7,
     },
