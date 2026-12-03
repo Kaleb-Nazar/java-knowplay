@@ -7,6 +7,7 @@ import { buildCatalog } from '../js/catalog.js';
 
 const LOADERS = {
   m01: () => import('./m01.js'),
+  m02: () => import('./m02.js'),
 };
 
 export async function loadCatalog() {

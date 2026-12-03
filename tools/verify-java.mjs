@@ -84,8 +84,14 @@ async function compileAndRun(code, { execute }) {
 const norm = (s) => s.replace(/\s+y luego\s+/g, '\n').trim().split(/\s+/).join(' ');
 const plain = (s) => s.replace(/[`]/g, '');
 
+// Ejercicios que dependen de librerías externas (JUnit, Mockito) o que no son Java (XML del pom)
+// no se pueden compilar solos: se omiten.
+const SKIP = /^\s*</m;
+const NEEDS_LIBS = /@Test|@ParameterizedTest|@Mock\b|@InjectMocks|@BeforeEach|@ExtendWith|org\.junit|org\.mockito|\bassert(Equals|True|False|Throws|All|Null|NotNull)\b|\bwhen\(|\bverify\(/;
+
 async function checkExercise(lessonId, i, ex) {
   const tag = `${lessonId} #${i} (${ex.type})`;
+  if (ex.code && (SKIP.test(ex.code) || NEEDS_LIBS.test(ex.code))) return null;
   if (ex.type === 'output') {
     const expected = plain(ex.options[ex.answer]);
     const r = await compileAndRun(ex.code, { execute: true });
@@ -97,6 +103,7 @@ async function checkExercise(lessonId, i, ex) {
   }
   if (ex.type === 'fill') {
     const filled = ex.code.replace(/_{3,}/, plain(ex.options[ex.answer]));
+    if (NEEDS_LIBS.test(filled)) return null;
     const r = await compileAndRun(filled, { execute: false });
     return r.compiled ? { tag, ok: true } : { tag, ok: false, why: `con la respuesta correcta no compila: ${r.message}` };
   }
