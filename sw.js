@@ -1,7 +1,7 @@
 // Service worker de Java KnowPlay: deja la app y todo el contenido guardados en el teléfono.
 // La lista PRECACHE y VERSION las genera `node tools/build.mjs` (no editar a mano).
 
-const VERSION = 'kp-7478032f09'; // @build:version
+const VERSION = 'kp-e5134abf53'; // @build:version
 const PRECACHE = [
   // @build:precache:start
   './',

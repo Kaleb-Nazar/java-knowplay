@@ -3,11 +3,16 @@
 const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ESC[c]);
 
-// Mini-markup para textos de lecciones: `código` y **negritas**. Escapa todo lo demás.
+// Mini-markup para textos de lecciones: `código`, **negritas** y *cursivas*. Escapa todo lo demás.
+// La cursiva no se aplica dentro de los fragmentos de código.
 export function rich(text) {
-  return esc(text)
+  const html = esc(text)
     .replace(/`([^`]+)`/g, '<code>$1</code>')
     .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+  return html
+    .split(/(<code>.*?<\/code>)/g)
+    .map((part) => (part.startsWith('<code>') ? part : part.replace(/(^|[^*\w])\*([^*\s][^*]*?)\*(?!\*)/g, '$1<em>$2</em>')))
+    .join('');
 }
 
 export const $ = (sel, root = document) => root.querySelector(sel);
